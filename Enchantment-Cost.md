@@ -13,12 +13,12 @@ enchantment_cost = base_cost + per_level_cost * (enchantment_level - 1)
 ### `base_cost`
 A constant value add to the computed enchantment cost.
 
-**Allowed Single Values:** Any Positive Integer
+**Allowed Values:** Any Positive Integer
 
 ### `per_level_cost`
 A factor multiplied by the current enchantment level.
 
-**Allowed Single Values:** Any Positive Integer
+**Allowed Values:** Any Positive Integer
 
 ## Vanilla definitions
 This section gives an overview over the built-in vanilla enchantment values (as of Minecraft 1.20.5) as an orientation for applying custom values.
