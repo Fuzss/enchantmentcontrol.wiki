@@ -1,57 +1,87 @@
 Enchantment Control defines a custom data format implemented in data packs for controlling enchantment properties and behaviors beyond all the tags outlined in [Per Enchantment Tags](Per-Enchantment-Tags) & [Global Enchantment Tags](Global-Enchantment-Tags)
 
-## Properties
+## Data location
+All enchantment data `.json` files are located in a `enchantments` sub-directory. 
+
+**Example:** `minecraft:sharpness` → `data/minecraft/enchantments/sharpness.json`
+
+## Data format
 
 ### `rarity`
 Defines a weight for enchantments in an enchantment pool such as the enchanting table and loot tables. Also affects costs when combining enchantments in an anvil.
 
-**Allowed Single Values:** `COMMON`, `UNCOMMON`, `RARE`, `VERY_RARE`
+**Allowed Values:** `COMMON`, `UNCOMMON`, `RARE`, `VERY_RARE`
 
 **Method Equivalent:** `Enchantment::getRarity`
 
 ### `type`
 A definition for all the equipment slots the enchantment will be effective on. E.g. armor enchantments will not work when the enchanted item is held in any hand, and will only apply their effect while the item is properly equipped.
 
-**Allowed Single Values:** `HAND`, `ARMOR`, `ALL`, `NONE`
+**Allowed Values:** `HAND`, `ARMOR`, `ALL`, `NONE`
 
 **Field Equivalent:** `Enchantment#slots`
 
 ### `slots` (optional)
-A definition for all the equipment slots the enchantment will be effective on. When defined is applied instead of any value in `type` to allow for finer control.
+A definition for all the equipment slots the enchantment will be effective on. When defined is applied instead of any value in `type` (which then can be omitted) to allow for finer control.
 
-**Allowed Array Values:** `MAINHAND`, `OFFHAND`, `FEET`, `LEGS`, `CHEST`, `HEAD`
+**Allowed _Array_ Values:** `MAINHAND`, `OFFHAND`, `FEET`, `LEGS`, `CHEST`, `HEAD`
 
 **Field Equivalent:** `Enchantment#slots`
 
-### `min_level`
-The minimum level for the enchantment, always `1` in vanilla.
+### `min_level` (optional)
+The minimum level for the enchantment, always `1` in vanilla and when omitted.
 
-**Allowed Single Values:** Any Positive Integer
+**Allowed Values:** Any Positive Integer
 
 **Method Equivalent:** `Enchantment::getMinLevel`
 
-### `max_level`
-The maximum level for the enchantment.
+### `max_level` (optional)
+The maximum level for the enchantment. Always `1` when omitted.
 
-**Allowed Single Values:** Any Positive Integer
+**Allowed Values:** Any Positive Integer
 
 **Method Equivalent:** `Enchantment::getMaxLevel`
 
 ### `min_cost` (optional)
 Minimum cost function when selecting possible enchantments at the enchanting table based on player experience levels.
 
+**Allowed Values:** See [Enchantment Cost](Enchantment-Cost)
+
 **Method Equivalent:** `Enchantment::getMinCost`
 
 ### `max_cost` (optional)
 Maximum cost function when selecting possible enchantments at the enchanting table based on player experience levels.
 
+**Allowed Values:** See [Enchantment Cost](Enchantment-Cost)
+
 **Method Equivalent:** `Enchantment::getMaxCost`
 
 ### `aliases` (optional)
+Allows for delegating hardcoded enchantment checks to another enchantment. This option is designed for cases where it is desirable to disable a duplicate enchantment while allowing a hardcoded check to succeed for the replacement.
 
-**Allowed Array Values:** Any Registered Enchantment
+**Example:** Enchantment `x` and `y` have duplicate functionality (popular cases are e.g. auto-smelt and soul bound), so it is desirable to disable one, let's say `y`. But the source mod for `y` has a hardcoded check for `y` enabling some functionality that obviously won't activate when only finding `x`. By including `x` as an alias in the enchantment data for `y` this check will be redirected and will be satisfied by `x` in addition to `y`. No functionality is taken away from `y`.
 
-**Method Equivalent:** `Enchantment::getMaxCost`
+**Allowed _Array_ Values:** Any Registered Enchantment
 
 ## Example
+`minecraft:fortune` → `data/minecraft/enchantments/fortune.json`
 
+```json5
+{
+  "type": "HAND",
+  "aliases": [
+    "minecraft:mending"
+  ],
+  "max_cost": {
+    "base_cost": 51,
+    "per_level_cost": 10
+  },
+  "max_level": 8,
+  "min_cost": {
+    "base_cost": 1,
+    "per_level_cost": 10
+  },
+  "min_level": 1,
+  "rarity": "COMMON"
+}
+```
