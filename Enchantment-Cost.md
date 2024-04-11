@@ -1,11 +1,11 @@
-Enchantment cost calculations define a correlation between an [enchanting table's](https://minecraft.wiki/w/Enchanting_Table) enchanting power (boosted by the amount of [bookshelves](https://minecraft.wiki/w/Bookshelf) located nearby) and the availability of certain enchantments at various levels. [Enchantability](https://minecraft.wiki/w/Enchantability) and much randomness represent additional factors. 
+Enchantment cost calculations define a correlation between an [enchanting table's](https://minecraft.wiki/w/Enchanting_Table) enchanting power (boosted by the amount of [bookshelves](https://minecraft.wiki/w/Bookshelf) located nearby) and the availability of certain enchantments at various levels. [Enchantability](https://minecraft.wiki/w/Enchantability) and a fair amount of randomness represent additional factors. 
 
 In practice this allows for more rare enchantments to not be available at weaker enchanting powers, even at their lowest level. For example, `minecraft:sharpness` will show up on an enchanting table without even a single bookshelf nearby, while `minecraft:looting` requires a number of bookshelves to show at just level 1.
 
 Cost calculations are used to define both a **minimum** as well as a **maximum cost**, depending on a given level of the enchantment. The following formula is applied for both:
 
 ```java
-base_cost + per_level_cost * (enchantment_level - 1)
+enchantment_cost = base_cost + per_level_cost * (enchantment_level - 1)
 ```
 
 ## Data format
@@ -21,7 +21,7 @@ A factor multiplied by the current enchantment level.
 **Allowed Single Values:** Any Positive Integer
 
 ## Vanilla definitions
-This section gives an overview over the built-in vanilla enchantment values as an orientation for applying custom values.
+This section gives an overview over the built-in vanilla enchantment values (as of Minecraft 1.20.5) as an orientation for applying custom values.
 
 |Enchantment|`base_cost`<br>(min)|`per_level_cost`<br>(min)|`base_cost`<br>(max)|`per_level_cost`<br>(max)|
 |-|-|-|-|-|
