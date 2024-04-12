@@ -8,7 +8,7 @@ Enchantments that _cannot_ be obtained at an enchanting table. They are usually 
 **Method Equivalent:** `Enchantment::isTreasureOnly`
 
 ## `enchantmentcontrol:is_curse`
-Enchantments that have negative effects, show their name colored red on tooltips and cannot be removed from an item via repairing or in a grindstone.
+Enchantments that are considered to provide negative effects, show their name colored red on tooltips and cannot be removed from an item via repairing or in a grindstone.
 
 **Example:** Curse of Vanishing, Curse of Binding
 
