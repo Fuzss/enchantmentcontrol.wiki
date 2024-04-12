@@ -1,7 +1,7 @@
 Enchantment Control defines a custom data format implemented in data packs for controlling enchantment properties and behaviors beyond all the tags outlined in [Per Enchantment Tags](Per-Enchantment-Tags) & [Global Enchantment Tags](Global-Enchantment-Tags)
 
 ## Data location
-All enchantment data `.json` files are located in a `enchantments` sub-directory. 
+All enchantment data `.json` files are located in an `enchantments` sub-directory. 
 
 **Example:** `minecraft:sharpness` → `data/minecraft/enchantments/sharpness.json`
 
