@@ -17,6 +17,6 @@ Items can receive the enchantment in an anvil when combining with other items of
 ## Incompatible with enchantments
 Enchantments that are not allowed to be put on an item when the given enchantment is present.
 
-**Tag Format:** `<namespace>:enchantable_at_anvil/<path>`
+**Tag Format:** `<namespace>:incompatible/<path>`
 
 **Example:** `minecraft:silk_touch` &rarr; `data/minecraft/tags/enchantment/incompatible/silk_touch.json`
