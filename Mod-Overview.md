@@ -1,4 +1,3 @@
-## Implementation goals
 While other projects offering some similar functionality in regard to making enchantments more configurable in-game exist, here is what Enchantment Control aims to do differently.
 
 - A soft dependency: Any mod or data pack can use the features Enchantment Control provides without enforcing it to be present, in both development and production environments. 
