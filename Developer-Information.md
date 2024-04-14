@@ -40,4 +40,4 @@ registry (`BuiltInRegistries#ENCHANTMENT`) and stored in a cache file during a p
 
 This approach is chosen in favor of patching the callsites (an approach the [Apotheosis](https://github.com/Shadows-of-Fire/Apotheosis) mod has taken), since there is no
 way for preventing other mods from using the vanilla methods, and mods that want to support such a system must
-introduce a hard-dependency to do so to use the new methods for retrieving up-to-date enchantment data values.
+introduce a hard-dependency to use the new methods for retrieving up-to-date enchantment data values.
