@@ -1,4 +1,4 @@
-**This page assumes you are already familiar with the concept of Minecraft's [data packs](https://minecraft.wiki/w/Data_pack), including how to use them on how to enable them in your world.**
+**This page assumes you are already familiar with the concept of Minecraft's [data packs](https://minecraft.wiki/w/Data_pack), including how to use them and how to enable them in your world.**
 
 As mentioned previously, Enchantment Control is configured via data packs. No additional config files need to be edited, and all data is automatically synced to clients when joining a server.
 
@@ -24,4 +24,4 @@ One very useful but lesser known feature of tag definitions on Forge & NeoForge 
 
 On Fabric no such feature exists by default, but mods like [Inverted Tag Entries](https://github.com/Apollounknowndev/inverted-tag-entries) offer the same functionality with the same syntax.
 
-Alternatively without relying on the `remove` field it is possible to copy the whole tag file from the exported data, switch `replace` to `true` and adjust to `values` field as you wish.
+Alternatively without relying on the `remove` field it is possible to copy the whole tag file from the exported data, switch `replace` to `true` and adjust the `values` field as you wish.
